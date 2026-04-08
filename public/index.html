@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- User Interface Section -->
+        <div class="left-panel">
+            <h1>Authentication Flow</h1>
+            
+            <div class="card">
+                <h2>Register</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="reg-email">Email</label>
+                        <input type="text" id="reg-email" placeholder="test@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn">Register</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Login</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="text" id="login-email" placeholder="test@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                    <p id="lockout-timer" class="hidden lockout-msg"></p>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Protected Route Demo</h2>
+                <button id="dashboardBtn" class="btn secondary-btn">Access /dashboard</button>
+            </div>
+            
+            <div class="card">
+                <h2>Token Setup</h2>
+                <button id="clearTokenBtn" class="btn danger-btn">Clear JWT Token</button>
+            </div>
+        </div>
+
+        <!-- System Process Panel -->
+        <div class="right-panel">
+            <div class="console-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="title">System Process Panel</span>
+            </div>
+            <div id="console-output" class="console">
+                <div class="log system">System initialized. Waiting for input...</div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
